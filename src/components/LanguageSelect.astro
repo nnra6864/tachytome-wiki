@@ -1,0 +1,93 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { Icon } from "@astrojs/starlight/components";
+
+const conf   = JSON.parse(fs.readFileSync(path.join(process.cwd(), ".work/build.json"), "utf8"));
+const locale = Astro.locals.starlightRoute.locale ?? "en";
+const rest   = Astro.url.pathname.slice(`${conf.base}/${locale}/`.length);
+
+const langs = conf.locales.map(code => ({
+    label:   conf.names[code].label,
+    href:    `${conf.base}/${code}/${rest}`,
+    current: code === locale
+}));
+
+const versions = conf.versions.map(v => ({
+    label:   v.name,
+    href:    `/${v.name}/${v.locales.includes(locale) ? locale : "en"}/`,
+    current: v.name === conf.ref
+}));
+
+const pickers = [
+    { icon: "information", label: Astro.locals.t("tt.version"),                     current: conf.ref,                     items: versions },
+    { icon: "translate",   label: Astro.locals.t("languageSelect.accessibleLabel"), current: conf.names[locale].label,     items: langs }
+].filter(p => p.items.length > 1);
+---
+
+{pickers.map(p => (
+    <details class="tt-picker">
+        <summary aria-label={p.label}><Icon name={p.icon} /> {p.current} <Icon name="down-caret" class="caret" /></summary>
+        <ul>
+            {p.items.map(i => <li><a href={i.href} aria-current={i.current ? "true" : undefined}>{i.label}</a></li>)}
+        </ul>
+    </details>
+))}
+
+<style>
+    .tt-picker {
+        position: relative;
+        font-size: var(--sl-text-sm);
+        color: var(--sl-color-gray-2);
+    }
+    summary {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        cursor: pointer;
+        list-style: none;
+        white-space: nowrap;
+    }
+    summary::-webkit-details-marker {
+        display: none;
+    }
+    summary:hover {
+        color: var(--sl-color-white);
+    }
+    .caret {
+        font-size: 1.1rem;
+    }
+    ul {
+        position: absolute;
+        inset-inline-end: 0;
+        z-index: var(--sl-z-index-menu);
+        margin: 0.5rem 0 0;
+        padding: 0.35rem 0;
+        list-style: none;
+        min-width: 8rem;
+        background: var(--sl-color-bg-nav);
+        border: 1px solid var(--sl-color-hairline-shade);
+        border-radius: 0.5rem;
+        box-shadow: var(--sl-shadow-md);
+    }
+    a {
+        display: block;
+        padding: 0.3rem 0.9rem;
+        color: var(--sl-color-gray-2);
+        text-decoration: none;
+    }
+    a:hover {
+        color: var(--sl-color-white);
+        background: var(--sl-color-gray-6);
+    }
+    a[aria-current] {
+        color: var(--sl-color-text-accent);
+        font-weight: 600;
+    }
+    @media (max-width: 50rem) {
+        ul {
+            position: static;
+            box-shadow: none;
+        }
+    }
+</style>

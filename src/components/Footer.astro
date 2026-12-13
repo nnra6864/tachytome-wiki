@@ -1,0 +1,41 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { Icon } from "@astrojs/starlight/components";
+
+const links = [
+    { label: "Liberapay", href: "https://liberapay.com/nnra6864/" },
+    { label: "Ko-fi",     href: "https://ko-fi.com/nnra6864" }
+];
+---
+
+<Default />
+
+<aside id="donate" class="tt-donate">
+    <Icon name="heart" class="heart" />
+    <p>{Astro.locals.t("tt.donations")}</p>
+    <p class="links">{links.map(l => <a href={l.href}>{l.label}</a>)}</p>
+</aside>
+
+<style>
+    .tt-donate {
+        margin-top: 3rem;
+        padding: 1.25rem;
+        border: 1px solid var(--sl-color-hairline-shade);
+        border-radius: 0.75rem;
+        text-align: center;
+        font-size: var(--sl-text-sm);
+        color: var(--sl-color-gray-2);
+    }
+    .heart {
+        margin: 0 auto 0.5rem;
+        font-size: 1.5rem;
+        color: var(--sl-color-text-accent);
+    }
+    .links {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-top: 0.75rem;
+        font-weight: 600;
+    }
+</style>

@@ -1,0 +1,87 @@
+# Tachytome Wiki
+
+Builds [wiki.tachytome.nnstdios.com](https://wiki.tachytome.nnstdios.com) from [Tachytome](https://git.nnstdios.com/nnra6864/tachytome)'s `wiki/` dir.<br>
+Every release tag gets its own version, `master` too, `/latest/` is the newest tag.<br>
+Fully readable without JS, JS only adds search and the theme toggle.
+
+## How it works
+
+| Path                    | What                                                                  |
+|-------------------------|-----------------------------------------------------------------------|
+| `scripts/build.mjs`     | Builds every tag and `master` into `dist/<version>/`.                 |
+| `src/plugins/links.mjs` | Rewrites `.md` links, source links, `.webm` images into videos.       |
+| `src/components/`       | Version and language pickers as plain links, donations in the footer. |
+| `src/content/i18n/`     | Site strings per language.                                            |
+| `media/`                | Images and videos, served at `/media/`.                               |
+| `deploy/angie.conf`     | The Angie server block.                                               |
+| `deploy/notify.yaml`    | Goes in Tachytome's `.forgejo/workflows/`, rebuilds on wiki changes.  |
+
+Tags without `wiki/`, like 1.0.0 and 2.0.0, show their README.<br>
+Sidebar groups come from each language's `index.md`, page titles from each page's `#` heading.<br>
+`> [!NOTE]` and `> [!TIP]` become notes, headings keep their `<a id>` anchor as their id.
+
+## Media
+
+Put them in `media/` and link them with the full site URL, the in-mpv viewer skips them:
+```md
+![Render queue](https://wiki.tachytome.nnstdios.com/media/queue.jxl)
+![Cutting a clip](https://wiki.tachytome.nnstdios.com/media/cut.webm)
+```
+Images are JPEG XL, videos AV1 WebM, served as they are.
+
+## Building
+
+npm only ever runs inside podman.
+```sh
+podman build -t tachytome-wiki-build .
+git clone https://git.nnstdios.com/nnra6864/tachytome .work/repo
+podman run --rm -v "$PWD":/app:Z tachytome-wiki-build sh -c "npm ci && node scripts/build.mjs .work/repo"
+```
+`node scripts/build.mjs .work/repo master` builds only `master`.
+
+Preview with the same Angie config at http://127.0.0.1:8080:
+```sh
+podman run --rm -p 127.0.0.1:8080:80 \
+    -v "$PWD/dist":/srv/www/tachytome-wiki:ro,Z \
+    -v "$PWD/deploy/angie.conf":/etc/angie/http.d/default.conf:ro,Z \
+    docker.angie.software/angie
+```
+
+## Deploying
+
+`.forgejo/workflows/build.yaml` builds on every push here, and when Tachytome's `notify.yaml` dispatches it, then rsyncs `dist/` to `/srv/www/tachytome-wiki`.<br>
+Angie serves that dir with `deploy/angie.conf`, nothing runs but Angie.
+
+## Donations
+
+Whilst Tachytome is entirely free, both as in speech and beer, I do highly appreciate donations as they are my only source of income.
+- [Liberapay](https://liberapay.com/nnra6864/)
+- [Ko-fi](https://ko-fi.com/nnra6864)
+
+## License
+
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/), same as Tachytome.
+
+# ☦
+
+```
+   Ὤ
+ Ὁ   Ν
+Ι̅Ϲ̅ │ Χ̅Ϲ̅
+───┼───
+ΝΙ │ ΚΑ
+   ☦
+```
+
+Εἰς δόξαν τοῦ Θεοῦ<br>
+*To the glory of God*
+
+Τῇ Ὑπεραγίᾳ Θεοτόκῳ δόξα<br>
+*Glory to the Most Holy Theotokos*
+
+Δόξα τῷ Θεῷ πάντων ἕνεκεν<br>
+*Glory to God for all things*
+
+ΑΜΗΝ
+
+☦

@@ -1,0 +1,19 @@
+on:
+  push:
+    branches: [master]
+    tags: ["*"]
+    paths: ["wiki/**", "README.md", "assets/**"]
+
+jobs:
+  notify:
+    runs-on: alpine
+    steps:
+      - name: Install deps
+        run: apk add --no-cache curl
+
+      - name: Trigger wiki build
+        run: >-
+          curl -fsS -X POST "http://forgejo:3000/api/v1/repos/nnra6864/tachytome-wiki/actions/workflows/build.yaml/dispatches"
+          -H "Authorization: token ${{ secrets.TOKEN }}"
+          -H "Content-Type: application/json"
+          -d '{ "ref": "master", "inputs": {} }'
