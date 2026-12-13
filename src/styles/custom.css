@@ -1,4 +1,6 @@
 :root {
+    --sl-font:              "Maple Mono", var(--sl-font-system);
+    --sl-font-mono:         "Maple Mono", var(--sl-font-system-mono);
     --sl-color-accent-low:  hsl(191, 45%, 18%);
     --sl-color-accent:      hsl(191, 41%, 52%);
     --sl-color-accent-high: hsl(191, 55%, 84%);

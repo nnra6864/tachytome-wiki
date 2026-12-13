@@ -28,9 +28,16 @@ Put them in `media/` and link them with the full site URL, the in-mpv viewer ski
 ```
 Images are JPEG XL, videos AV1 WebM, served as they are.
 
+## Font
+
+The site uses [Maple Mono](https://git.nnstdios.com/nnra6864/maple-font) built with that repo's `config.json`, without Nerd Font and CJK.<br>
+`scripts/build.mjs` only rebuilds it when the repo's `HEAD` changes, keeping one build per hash in `.work/fonts/`.<br>
+The variable Regular and Italic get subset to Latin, Cyrillic and Greek as WOFF2, served at `/fonts/<hash>/`.<br>
+The workflow reuses the deployed `fonts/`, so builds skip it until the font changes.
+
 ## Building
 
-npm only ever runs inside podman.
+npm only ever runs inside podman, the font build too.
 ```sh
 podman build -t tachytome-wiki-build .
 git clone https://git.nnstdios.com/nnra6864/tachytome .work/repo

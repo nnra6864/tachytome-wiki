@@ -9,6 +9,8 @@ const docs  = path.join(root, "src/content/docs");
 const repo  = path.resolve(process.argv[2] ?? process.env.TT_REPO ?? "../tachytome");
 const only  = process.argv[3];
 const forge = process.env.TT_FORGE ?? "https://git.nnstdios.com/nnra6864/tachytome";
+const font  = process.env.TT_FONT ?? "https://git.nnstdios.com/nnra6864/maple-font";
+const range = "U+0000-017F,U+0300-03FF,U+0400-045F,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2500-257F,U+2626";
 const names = { en: "English", sr: "Srpski", ru: "Русский" };
 const langs = { en: "en", sr: "sr-Latn", ru: "ru" };
 
@@ -38,6 +40,32 @@ function extract(ref) {
     const tar = execFileSync("git", ["-C", repo, "archive", resolve(ref)], { maxBuffer: 1 << 30 });
     execFileSync("tar", ["-x", "-C", dir], { input: tar });
     return dir;
+}
+
+function maple() {
+    const fonts = path.join(work, "fonts");
+    const head  = execFileSync("git", ["ls-remote", font, "HEAD"], { encoding: "utf8" }).split("\t")[0].slice(0, 12);
+    if (fs.existsSync(path.join(fonts, head))) return head;
+    const src = path.join(work, "maple");
+    fs.rmSync(src, { recursive: true, force: true });
+    execFileSync("git", ["clone", "-q", "--depth", "1", font, src], { stdio: "inherit" });
+    const hash = execFileSync("git", ["-C", src, "rev-parse", "--short=12", "HEAD"], { encoding: "utf8" }).trim();
+    const venv = path.join(src, ".venv");
+    const py   = path.join(venv, "bin", "python");
+    const run  = (cmd, ...args) => execFileSync(cmd, args, { cwd: src, stdio: "inherit" });
+    run("python3", "-m", "venv", venv);
+    run(py, "-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", "requirements.txt");
+    run(py, "build.py", "--no-nf", "--no-cn", "--least-styles", "--format", "ttf");
+    const tmp = path.join(fonts, `${hash}.tmp`);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    fs.mkdirSync(tmp, { recursive: true });
+    for (const [from, to] of [["MapleMono[wght].ttf", "MapleMono.woff2"], ["MapleMono-Italic[wght].ttf", "MapleMono-Italic.woff2"]]) {
+        run(py, "-m", "fontTools.subset", path.join(src, "fonts", "Variable", from), `--unicodes=${range}`, "--flavor=woff2", `--output-file=${path.join(tmp, to)}`);
+    }
+    fs.rmSync(path.join(fonts, hash), { recursive: true, force: true });
+    fs.renameSync(tmp, path.join(fonts, hash));
+    fs.rmSync(src, { recursive: true, force: true });
+    return hash;
 }
 
 const asides = { NOTE: "note", TIP: "tip", IMPORTANT: "note", WARNING: "caution", CAUTION: "danger" };
@@ -115,7 +143,7 @@ function untheme(dir) {
     }
 }
 
-function build(ref, dir, all) {
+function build(ref, dir, all, hash) {
     const info = prepare(ref, dir);
     const out  = path.join(dist, ref);
     const conf = {
@@ -125,6 +153,8 @@ function build(ref, dir, all) {
         base:     `/${ref}`,
         out,
         tag:      ref !== "master",
+        font:     `/fonts/${hash}`,
+        range,
         names:    Object.fromEntries(info.locales.map(c => [c, { label: names[c] ?? c, lang: langs[c] ?? c }])),
         versions: all
     };
@@ -154,9 +184,12 @@ function main() {
         done.push({ name: ref, dir, locales });
     }
     const versions = done.map(({ name, locales }) => ({ name, locales }));
-    for (const v of done) build(v.name, v.dir, versions);
+    const hash     = maple();
+    for (const v of done) build(v.name, v.dir, versions, hash);
     const latest = only ?? list.find(r => r !== "master") ?? "master";
     fs.cpSync(path.join(root, "media"), path.join(dist, "media"), { recursive: true });
+    fs.rmSync(path.join(dist, "fonts"), { recursive: true, force: true });
+    fs.cpSync(path.join(work, "fonts", hash), path.join(dist, "fonts", hash), { recursive: true });
     fs.writeFileSync(path.join(dist, "versions.json"), JSON.stringify({ latest, versions }, null, 4));
     redirect(path.join(dist, "index.html"), `/latest/en/`);
     const link = path.join(dist, "latest");

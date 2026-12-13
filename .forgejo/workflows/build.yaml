@@ -10,13 +10,15 @@ jobs:
       volumes:
         - /srv/www/tachytome-wiki:/srv/www/tachytome-wiki
     steps:
-      - run: apt-get update && apt-get install -y --no-install-recommends git rsync ca-certificates
+      - run: apt-get update && apt-get install -y --no-install-recommends git rsync ca-certificates python3 python3-venv
 
       - uses: actions/checkout@v3
       - run: |
           rm -rf .work/repo
           ORIGIN_URL=$(git remote get-url origin)
           git clone "${ORIGIN_URL%/*}/tachytome" .work/repo
+
+      - run: mkdir -p .work/fonts && cp -r /srv/www/tachytome-wiki/fonts/. .work/fonts/ 2>/dev/null || true
 
       - run: npm ci
       - run: node scripts/build.mjs .work/repo
