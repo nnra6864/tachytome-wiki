@@ -1,6 +1,6 @@
 # Tachytome Wiki
 
-Builds [wiki.tachytome.nnstdios.com](https://wiki.tachytome.nnstdios.com) from [Tachytome](https://git.nnstdios.com/nnra6864/tachytome)'s `wiki/` dir.<br>
+Builds [wiki.tachytome.nnstdios.com](https://wiki.tachytome.nnstdios.com) from [Tachytome](https://github.com/nnra6864/tachytome)'s `wiki/` dir.<br>
 Every release tag gets its own version, `master` too, `/latest/` is the newest tag.<br>
 Fully readable without JS, JS only adds search and the theme toggle.
 
@@ -30,16 +30,16 @@ Images are JPEG XL, videos AV1 WebM, served as they are.
 
 ## Font
 
-The site uses [Maple Mono](https://git.nnstdios.com/nnra6864/maple-font) built with that repo's `config.json`, without Nerd Font and CJK.<br>
+The site uses [Maple Mono](https://github.com/nnra6864/maple-font) built with that repo's `config.json`, without Nerd Font and CJK.<br>
 `scripts/build.mjs` only rebuilds it when the repo's `HEAD` changes, keeping one build per hash in `.work/fonts/`.<br>
 The variable Regular and Italic get subset to Latin, Cyrillic and Greek as WOFF2, served at `/fonts/<hash>/`.<br>
 The workflow reuses the deployed `fonts/`, so builds skip it until the font changes.
 
 ## Theme
 
-`src/styles/kosm/` is written by [kosm_starlight](https://git.nnstdios.com/ktisigonos/kosm_starlight), never edit it by hand.<br>
+`src/styles/kosm/` is written by [kosm_starlight](https://github.com/ktisigonos/kosm_starlight), never edit it by hand.<br>
 It holds Krystallos' colors for dark and light, its code block colors, font, rounding and borders.<br>
-`kosm.lua` wears [krystallos](https://git.nnstdios.com/ktisigonos/krystallos) on it, `kosm.zon` pins the packages, `kosm apply .` writes it, `--diff` shows what would change, `--look <name>` wears another look package pinned there.<br>
+`kosm.lua` wears [krystallos](https://github.com/ktisigonos/krystallos) on it, `kosm.zon` pins the packages, `kosm apply .` writes it, `--diff` shows what would change, `--look <name>` wears another look package pinned there.<br>
 `astro.config.mjs` loads whichever of its files exist, Starlight's own colors stand in for a mode without one.<br>
 `src/styles/custom.css` keeps the font and the site's own layout, the components round with `--kosm-rounding`.
 
@@ -48,7 +48,7 @@ It holds Krystallos' colors for dark and light, its code block colors, font, rou
 npm only ever runs inside podman, the font build too.
 ```sh
 podman build -t tachytome-wiki-build .
-git clone https://git.nnstdios.com/nnra6864/tachytome .work/repo
+git clone https://github.com/nnra6864/tachytome .work/repo
 podman run --rm -v "$PWD":/app:Z tachytome-wiki-build sh -c "npm ci && node scripts/build.mjs .work/repo"
 ```
 `node scripts/build.mjs .work/repo master` builds only `master`.
