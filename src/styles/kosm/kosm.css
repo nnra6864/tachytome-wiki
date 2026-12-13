@@ -2,6 +2,11 @@
    Whatever the kosmos sets is also a `--kosm-*` custom property, for the site's own CSS. */
 
 :root {
+  --kosm-font: "Maple Mono";
+  --sl-font: var(--kosm-font);
+}
+
+:root {
   --kosm-rounding: 10px;
   --ec-brdRad: var(--kosm-rounding);
   --pagefind-ui-border-radius: var(--kosm-rounding);
