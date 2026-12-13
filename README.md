@@ -45,18 +45,19 @@ podman run --rm -v "$PWD":/app:Z tachytome-wiki-build sh -c "npm ci && node scri
 ```
 `node scripts/build.mjs .work/repo master` builds only `master`.
 
-Preview with the same Angie config at http://127.0.0.1:8080:
+Preview with a stock Angie at http://127.0.0.1:8080:
 ```sh
 podman run --rm -p 127.0.0.1:8080:80 \
-    -v "$PWD/dist":/srv/www/tachytome-wiki:ro,Z \
-    -v "$PWD/deploy/angie.conf":/etc/angie/http.d/default.conf:ro,Z \
+    -v "$PWD/dist":/usr/share/angie/html:ro,Z \
     docker.angie.software/angie
 ```
 
 ## Deploying
 
 `.forgejo/workflows/build.yaml` builds on every push here, and when Tachytome's `.forgejo/workflows/wiki.yaml` dispatches it, then rsyncs `dist/` to `/srv/www/tachytome-wiki`.<br>
-Angie serves that dir with `deploy/angie.conf`, nothing runs but Angie.
+Angie serves that dir with `deploy/angie.conf`, nothing runs but Angie.<br>
+Compression is highly recommended, gzip or zstd for HTML, CSS, JS and JSON, it's not in the server block since it's best enabled globally.<br>
+Fonts and `_astro/` have hashed paths, so they can be cached as `immutable`.
 
 ## Donations
 
