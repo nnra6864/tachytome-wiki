@@ -1,23 +1,23 @@
 .{
     .dependencies = .{
         .krystallos = .{
-            .url = "git+https://github.com.com/ktisigonos/krystallos?ref=master#68d0082b1e8cd65929d16a19935654619695b9bc",
+            .url = "git+https://github.com/ktisigonos/krystallos?ref=master#68d0082b1e8cd65929d16a19935654619695b9bc",
             .hash = "krystallos-0.0.0-Y15CkNMbAACw06rLlapFkBr9_9C8o6hYErppVy4XomK8",
         },
         .kosm_starlight = .{
-            .url = "git+https://github.com.com/ktisigonos/kosm_starlight?ref=master#f8e2e1fba659e69990329bd9fa8bb3fdd691805e",
+            .url = "git+https://github.com/ktisigonos/kosm_starlight?ref=master#f8e2e1fba659e69990329bd9fa8bb3fdd691805e",
             .hash = "kosm_starlight-0.0.0-11IzneqAAADVTHPRutE6Dnhc1fFAa2TZsZYq2tmmwlpF",
         },
         .kosm_look = .{
-            .url = "git+https://github.com.com/ktisigonos/kosm_look?ref=master#524c20ea5bede74b04316cae6699795b9a19dfd1",
+            .url = "git+https://github.com/ktisigonos/kosm_look?ref=master#524c20ea5bede74b04316cae6699795b9a19dfd1",
             .hash = "kosm_look-0.0.0-OTVvLpZ_AAAlTCkllQTgUdySoV8RB9z0dnzpZBlI1Pj_",
         },
         .kosm_lua = .{
-            .url = "git+https://github.com.com/ktisigonos/kosm_lua?ref=master#68c57f2d122c16aa8a984a7ec03f713b40aa6507",
+            .url = "git+https://github.com/ktisigonos/kosm_lua?ref=master#68c57f2d122c16aa8a984a7ec03f713b40aa6507",
             .hash = "kosm_lua-0.0.0-lA6UWPRiBABBYxea3wbrX3Sqe-rmyI2adgIT7C6BCDkP",
         },
         .kosm = .{
-            .url = "git+https://github.com.com/ktisigonos/kosm?ref=master#55012a9449f76b7512c221cdf6aab8907b101f09",
+            .url = "git+https://github.com/ktisigonos/kosm?ref=master#55012a9449f76b7512c221cdf6aab8907b101f09",
             .hash = "kosm-0.0.0-YCShsmjXHADC5yeOIWiJ5vUYu73srRaq2TlaGVbYnG35",
         },
     },
