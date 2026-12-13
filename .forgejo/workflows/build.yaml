@@ -6,6 +6,7 @@ jobs:
   build:
     runs-on: node22-slim
     container:
+      image: docker.io/library/node:24-slim
       volumes:
         - /srv/www/tachytome-wiki:/srv/www/tachytome-wiki
     steps:
