@@ -35,6 +35,13 @@ The site uses [Maple Mono](https://git.nnstdios.com/nnra6864/maple-font) built w
 The variable Regular and Italic get subset to Latin, Cyrillic and Greek as WOFF2, served at `/fonts/<hash>/`.<br>
 The workflow reuses the deployed `fonts/`, so builds skip it until the font changes.
 
+## Theme
+
+`src/styles/kosm/` is written by [kosm_starlight](https://git.nnstdios.com/ktisigonos/kosm_starlight), never edit it by hand.<br>
+It holds Krystallos' colors for dark and light, its code block colors, rounding and borders.<br>
+`astro.config.mjs` loads whichever of its files exist, Starlight's own colors stand in for a mode without one.<br>
+`src/styles/custom.css` keeps the font and the site's own layout, the components round with `--kosm-rounding`.
+
 ## Building
 
 npm only ever runs inside podman, the font build too.

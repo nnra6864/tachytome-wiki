@@ -1,0 +1,39 @@
+/* kosm's Starlight theme beyond its colors, which kosm writes: change it in your kosmos, not here.
+   Whatever the kosmos sets is also a `--kosm-*` custom property, for the site's own CSS. */
+
+:root {
+  --kosm-rounding: 10px;
+  --ec-brdRad: var(--kosm-rounding);
+  --pagefind-ui-border-radius: var(--kosm-rounding);
+  --sl-search-corners: var(--kosm-rounding);
+}
+
+.sl-markdown-content :is(img, video),
+.starlight-aside,
+.sl-link-card,
+.card,
+site-search button[data-open-modal],
+site-search dialog {
+  border-radius: var(--kosm-rounding);
+}
+
+.sl-badge,
+.sidebar-content a[aria-current="page"],
+site-search kbd {
+  border-radius: calc(var(--kosm-rounding) / 2);
+}
+
+:root {
+  --kosm-border-size: 2px;
+  --ec-brdWd: var(--kosm-border-size);
+}
+
+.sl-link-card,
+.card,
+site-search button[data-open-modal] {
+  border-width: var(--kosm-border-size);
+}
+
+.starlight-aside {
+  border-inline-start-width: var(--kosm-border-size);
+}

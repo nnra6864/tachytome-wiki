@@ -1,0 +1,34 @@
+/* kosm's Starlight colors in dark mode, which kosm writes: change them in your kosmos, not here.
+   Load it before light.css, which wins where both apply. */
+
+:root:not([data-theme="light"]),
+:root:not([data-theme="light"]) ::backdrop {
+  --sl-color-white: #bcdfe6ff;
+  --sl-color-gray-1: #b0d2d9ff;
+  --sl-color-gray-2: #a3c5ccff;
+  --sl-color-gray-3: #6d8c94ff;
+  --sl-color-gray-4: #3c5862ff;
+  --sl-color-gray-5: #1e3842ff;
+  --sl-color-gray-6: #102933ff;
+  --sl-color-gray-7: #09222cff;
+  --sl-color-black: #041c26ff;
+  --sl-color-accent-low: #093a44ff;
+  --sl-color-accent: #2e8799ff;
+  --sl-color-accent-high: #7cbdccff;
+  --sl-color-text-accent: #2e9990ff;
+  --sl-color-orange-low: #2f3f0dff;
+  --sl-color-orange: #7a993dff;
+  --sl-color-orange-high: #a9c47dff;
+  --sl-color-green-low: #0e4123ff;
+  --sl-color-green: #3d9960ff;
+  --sl-color-green-high: #83c898ff;
+  --sl-color-blue-low: #093a44ff;
+  --sl-color-blue: #2e8799ff;
+  --sl-color-blue-high: #7cbdccff;
+  --sl-color-purple-low: #1f3346ff;
+  --sl-color-purple: #4d7399ff;
+  --sl-color-purple-high: #90b0d1ff;
+  --sl-color-red-low: #4b1a20ff;
+  --sl-color-red: #993d48ff;
+  --sl-color-red-high: #dd8c91ff;
+}

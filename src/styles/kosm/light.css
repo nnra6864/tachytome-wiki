@@ -1,0 +1,77 @@
+/* kosm's Starlight colors in light mode, which kosm writes: change them in your kosmos, not here.
+   Starlight picks light mode with a script, so the same colors follow the system's preference
+   when scripts are off. Load it after dark.css. */
+
+:root[data-theme="light"],
+[data-theme="light"] ::backdrop {
+  --sl-color-white: #000a13ff;
+  --sl-color-gray-1: #00131cff;
+  --sl-color-gray-2: #041c26ff;
+  --sl-color-gray-3: #233a44ff;
+  --sl-color-gray-4: #576d76ff;
+  --sl-color-gray-5: #91a7aeff;
+  --sl-color-gray-6: #c5d9dfff;
+  --sl-color-gray-7: #cee3e8ff;
+  --sl-color-black: #d8ecf1ff;
+  --sl-color-accent-low: #97c3ceff;
+  --sl-color-accent: #006375ff;
+  --sl-color-accent-high: #002c39ff;
+  --sl-color-text-accent: #00756dff;
+  --sl-color-orange-low: #b4c994ff;
+  --sl-color-orange: #587510ff;
+  --sl-color-orange-high: #1f3200ff;
+  --sl-color-green-low: #99cca7ff;
+  --sl-color-green: #08743eff;
+  --sl-color-green-high: #00340dff;
+  --sl-color-blue-low: #97c3ceff;
+  --sl-color-blue: #006375ff;
+  --sl-color-blue-high: #002c39ff;
+  --sl-color-purple-low: #a2bad3ff;
+  --sl-color-purple: #2c5175ff;
+  --sl-color-purple-high: #06233cff;
+  --sl-color-red-low: #dc9fa2ff;
+  --sl-color-red: #721829ff;
+  --sl-color-red-high: #3f000cff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]),
+  :root:not([data-theme]) ::backdrop {
+    color-scheme: light;
+    --sl-color-white: #000a13ff;
+    --sl-color-gray-1: #00131cff;
+    --sl-color-gray-2: #041c26ff;
+    --sl-color-gray-3: #233a44ff;
+    --sl-color-gray-4: #576d76ff;
+    --sl-color-gray-5: #91a7aeff;
+    --sl-color-gray-6: #c5d9dfff;
+    --sl-color-gray-7: #cee3e8ff;
+    --sl-color-black: #d8ecf1ff;
+    --sl-color-accent-low: #97c3ceff;
+    --sl-color-accent: #006375ff;
+    --sl-color-accent-high: #002c39ff;
+    --sl-color-text-accent: #00756dff;
+    --sl-color-text-invert: var(--sl-color-black);
+    --sl-color-bg-nav: var(--sl-color-gray-7);
+    --sl-color-bg-sidebar: var(--sl-color-bg);
+    --sl-color-bg-inline-code: var(--sl-color-gray-6);
+    --sl-color-bg-accent: var(--sl-color-accent);
+    --sl-color-hairline-light: var(--sl-color-gray-6);
+    --sl-color-hairline-shade: var(--sl-color-gray-6);
+    --sl-color-orange-low: #b4c994ff;
+    --sl-color-orange: #587510ff;
+    --sl-color-orange-high: #1f3200ff;
+    --sl-color-green-low: #99cca7ff;
+    --sl-color-green: #08743eff;
+    --sl-color-green-high: #00340dff;
+    --sl-color-blue-low: #97c3ceff;
+    --sl-color-blue: #006375ff;
+    --sl-color-blue-high: #002c39ff;
+    --sl-color-purple-low: #a2bad3ff;
+    --sl-color-purple: #2c5175ff;
+    --sl-color-purple-high: #06233cff;
+    --sl-color-red-low: #dc9fa2ff;
+    --sl-color-red: #721829ff;
+    --sl-color-red-high: #3f000cff;
+  }
+}

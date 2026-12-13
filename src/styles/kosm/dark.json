@@ -1,0 +1,25 @@
+{
+  "name": "kosm-dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#041c26",
+    "editor.foreground": "#a3c5cc"
+  },
+  "tokenColors": [
+    { "scope": ["comment", "punctuation.definition.comment", "string.quoted.docstring"], "settings": { "foreground": "#758387" } },
+    { "scope": ["keyword", "storage.type", "storage.modifier", "keyword.control", "markup.heading"], "settings": { "foreground": "#4d7399" } },
+    { "scope": ["string", "punctuation.definition.string", "markup.inline.raw", "markup.fenced_code"], "settings": { "foreground": "#2e9990" } },
+    { "scope": ["constant.numeric"], "settings": { "foreground": "#2e8799" } },
+    { "scope": ["constant", "constant.language", "support.constant", "variable.other.constant", "variable.other.enummember", "constant.character.escape"], "settings": { "foreground": "#2e8799" } },
+    { "scope": ["entity.name.function", "support.function", "meta.function-call.generic", "variable.function"], "settings": { "foreground": "#2e8799" } },
+    { "scope": ["entity.name.type", "entity.name.class", "entity.name.namespace", "support.type", "support.class", "storage.type.primitive"], "settings": { "foreground": "#2e9990" } },
+    { "scope": ["variable", "variable.parameter", "meta.definition.variable", "markup.list"], "settings": { "foreground": "#a3c5cc" } },
+    { "scope": ["variable.other.property", "variable.other.object.property", "support.type.property-name", "meta.object-literal.key", "entity.other.attribute-name", "keyword.other.definition.ini"], "settings": { "foreground": "#a3c5cc" } },
+    { "scope": ["keyword.operator"], "settings": { "foreground": "#a3c5cc" } },
+    { "scope": ["punctuation", "meta.brace", "punctuation.separator", "punctuation.terminator"], "settings": { "foreground": "#a3c5cc" } },
+    { "scope": ["entity.name.tag", "punctuation.definition.tag"], "settings": { "foreground": "#2e8799" } },
+    { "scope": ["markup.underline.link", "string.other.link"], "settings": { "foreground": "#2e9990" } },
+    { "scope": ["markup.bold"], "settings": { "fontStyle": "bold" } },
+    { "scope": ["markup.italic"], "settings": { "fontStyle": "italic" } }
+  ]
+}
