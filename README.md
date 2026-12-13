@@ -48,8 +48,7 @@ podman run --rm -p 127.0.0.1:8080:80 \
 
 ## Deploying
 
-Tachytome's `.forgejo/workflows/wiki.yaml` clones this repo, builds and rsyncs `dist/` to `/srv/www/tachytome-wiki` on every push to `master` or a tag.<br>
-Changes here alone need a manual run of that workflow.<br>
+`.forgejo/workflows/build.yaml` builds on every push here, and when Tachytome's `.forgejo/workflows/wiki.yaml` dispatches it, then rsyncs `dist/` to `/srv/www/tachytome-wiki`.<br>
 Angie serves that dir with `deploy/angie.conf`, nothing runs but Angie.
 
 ## Donations
