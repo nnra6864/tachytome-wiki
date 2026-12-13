@@ -25,6 +25,7 @@ export default defineConfig({
     integrations: [
         starlight({
             title:         "Tachytome",
+            favicon:       "/favicon.png",
             defaultLocale: "en",
             locales:       conf.names,
             sidebar:       conf.sidebar,
