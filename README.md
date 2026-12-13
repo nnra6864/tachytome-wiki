@@ -14,7 +14,6 @@ Fully readable without JS, JS only adds search and the theme toggle.
 | `src/content/i18n/`     | Site strings per language.                                            |
 | `media/`                | Images and videos, served at `/media/`.                               |
 | `deploy/angie.conf`     | The Angie server block.                                               |
-| `deploy/notify.yaml`    | Goes in Tachytome's `.forgejo/workflows/`, rebuilds on wiki changes.  |
 
 Tags without `wiki/`, like 1.0.0 and 2.0.0, show their README.<br>
 Sidebar groups come from each language's `index.md`, page titles from each page's `#` heading.<br>
@@ -49,7 +48,8 @@ podman run --rm -p 127.0.0.1:8080:80 \
 
 ## Deploying
 
-`.forgejo/workflows/build.yaml` builds on every push here, and when Tachytome's `notify.yaml` dispatches it, then rsyncs `dist/` to `/srv/www/tachytome-wiki`.<br>
+Tachytome's `.forgejo/workflows/wiki.yaml` clones this repo, builds and rsyncs `dist/` to `/srv/www/tachytome-wiki` on every push to `master` or a tag.<br>
+Changes here alone need a manual run of that workflow.<br>
 Angie serves that dir with `deploy/angie.conf`, nothing runs but Angie.
 
 ## Donations

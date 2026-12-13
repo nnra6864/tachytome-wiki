@@ -21,11 +21,21 @@ function refs() {
     return ["master", ...tags];
 }
 
+function resolve(ref) {
+    for (const name of [ref, `origin/${ref}`]) {
+        try {
+            git("rev-parse", "--verify", "--quiet", name);
+            return name;
+        } catch {}
+    }
+    throw new Error(`no ref ${ref}`);
+}
+
 function extract(ref) {
     const dir = path.join(work, "src", ref);
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
-    const tar = execFileSync("git", ["-C", repo, "archive", ref], { maxBuffer: 1 << 30 });
+    const tar = execFileSync("git", ["-C", repo, "archive", resolve(ref)], { maxBuffer: 1 << 30 });
     execFileSync("tar", ["-x", "-C", dir], { input: tar });
     return dir;
 }
