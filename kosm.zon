@@ -1,12 +1,12 @@
 .{
     .dependencies = .{
+        .krystallos = .{
+            .url = "git+https://git.nnstdios.com/ktisigonos/krystallos?ref=master#68d0082b1e8cd65929d16a19935654619695b9bc",
+            .hash = "krystallos-0.0.0-Y15CkNMbAACw06rLlapFkBr9_9C8o6hYErppVy4XomK8",
+        },
         .kosm_starlight = .{
             .url = "git+https://git.nnstdios.com/ktisigonos/kosm_starlight?ref=master#f8e2e1fba659e69990329bd9fa8bb3fdd691805e",
             .hash = "kosm_starlight-0.0.0-11IzneqAAADVTHPRutE6Dnhc1fFAa2TZsZYq2tmmwlpF",
-        },
-        .kosm_krystallos = .{
-            .url = "git+https://git.nnstdios.com/ktisigonos/kosm_krystallos?ref=master#481e9e1da7405cf1c62de3bc7d408477c9f7a297",
-            .hash = "kosm_krystallos-0.0.0-lgp2HvEbAAB40qMqKCB7qHoax8_xA2q1YSvxj2ik5xS4",
         },
         .kosm_look = .{
             .url = "git+https://git.nnstdios.com/ktisigonos/kosm_look?ref=master#524c20ea5bede74b04316cae6699795b9a19dfd1",

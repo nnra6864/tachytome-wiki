@@ -39,7 +39,7 @@ The workflow reuses the deployed `fonts/`, so builds skip it until the font chan
 
 `src/styles/kosm/` is written by [kosm_starlight](https://git.nnstdios.com/ktisigonos/kosm_starlight), never edit it by hand.<br>
 It holds Krystallos' colors for dark and light, its code block colors, font, rounding and borders.<br>
-`kosm.lua` wears [kosm_krystallos](https://git.nnstdios.com/ktisigonos/kosm_krystallos) on it, `kosm.zon` pins the packages, `kosm apply .` writes it, `--diff` shows what would change, `--look <name>` wears another `kosm_<name>` look pinned there.<br>
+`kosm.lua` wears [krystallos](https://git.nnstdios.com/ktisigonos/krystallos) on it, `kosm.zon` pins the packages, `kosm apply .` writes it, `--diff` shows what would change, `--look <name>` wears another look package pinned there.<br>
 `astro.config.mjs` loads whichever of its files exist, Starlight's own colors stand in for a mode without one.<br>
 `src/styles/custom.css` keeps the font and the site's own layout, the components round with `--kosm-rounding`.
 
