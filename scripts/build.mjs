@@ -181,9 +181,10 @@ function main() {
         const dir     = extract(ref);
         const wiki    = path.join(dir, "wiki");
         const locales = fs.existsSync(wiki) ? fs.readdirSync(wiki).filter(c => fs.existsSync(path.join(wiki, c, "index.md"))) : ["en"];
-        done.push({ name: ref, dir, locales });
+        const pages   = Object.fromEntries(locales.map(c => [c, fs.existsSync(wiki) ? fs.readdirSync(path.join(wiki, c)).filter(f => f.endsWith(".md")).map(f => f.slice(0, -3)) : ["index"]]));
+        done.push({ name: ref, dir, locales, pages });
     }
-    const versions = done.map(({ name, locales }) => ({ name, locales }));
+    const versions = done.map(({ name, locales, pages }) => ({ name, locales, pages }));
     const hash     = maple();
     for (const v of done) if (!only || v.name === only) build(v.name, v.dir, versions, hash);
     const newest = list.find(r => r !== "master") ?? "master";
