@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,7 +26,8 @@ export function fix(conf, from, url) {
         return `${conf.base}/${code}/${slug}${hash}`;
     }
     if (target.startsWith("assets/")) return `${conf.base}/${target}`;
-    return `${conf.forge}/src/${conf.tag ? "tag" : "branch"}/${conf.ref}/${target}${hash}`;
+    const dir = target.endsWith("/") || (conf.dir && fs.existsSync(path.join(conf.dir, target)) && fs.statSync(path.join(conf.dir, target)).isDirectory());
+    return `${conf.forge}/${dir ? "tree" : "blob"}/${conf.ref}/${target}${hash}`;
 }
 
 export function mdastLinks(conf) {

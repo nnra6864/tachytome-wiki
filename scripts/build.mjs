@@ -149,6 +149,7 @@ function build(ref, dir, all, hash) {
     const conf = {
         ...info,
         ref,
+        dir,
         forge,
         base:     `/${ref}`,
         out,
