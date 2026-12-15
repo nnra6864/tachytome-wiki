@@ -62,7 +62,7 @@ podman run --rm -p 127.0.0.1:8080:80 \
 
 ## Deploying
 
-`.forgejo/workflows/build.yaml` builds on every push here, and when Tachytome's `.forgejo/workflows/wiki.yaml` dispatches it, then rsyncs `dist/` to `/srv/www/tachytome-wiki`.<br>
+`.forgejo/workflows/build.yaml` builds on pushes to `master` here, and when Tachytome's `.forgejo/workflows/wiki.yaml` dispatches it, then rsyncs `dist/` to `/srv/www/tachytome-wiki`.<br>
 Angie serves that dir with `deploy/angie.conf`, nothing runs but Angie.<br>
 Compression is highly recommended, gzip or zstd for HTML, CSS, JS and JSON, it's not in the server block since it's best enabled globally.<br>
 Fonts and `_astro/` have hashed paths, so they can be cached as `immutable`.
