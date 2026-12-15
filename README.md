@@ -53,7 +53,7 @@ podman run --rm -v "$PWD":/app:Z tachytome-wiki-build sh -c "npm ci && node scri
 ```
 `node scripts/build.mjs .work/repo master` builds only `master`.
 
-Preview with a stock Angie at http://127.0.0.1:8080:
+Preview with a stock Angie at http://127.0.0.1:8080/latest/en/:
 ```sh
 podman run --rm -p 127.0.0.1:8080:80 \
     -v "$PWD/dist":/usr/share/angie/html:ro,Z \

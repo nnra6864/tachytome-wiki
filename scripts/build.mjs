@@ -192,7 +192,6 @@ function main() {
     fs.rmSync(path.join(dist, "fonts"), { recursive: true, force: true });
     fs.cpSync(path.join(work, "fonts", hash), path.join(dist, "fonts", hash), { recursive: true });
     fs.writeFileSync(path.join(dist, "versions.json"), JSON.stringify({ latest, versions }, null, 4));
-    redirect(path.join(dist, "index.html"), `/latest/en/`);
     const link = path.join(dist, "latest");
     fs.rmSync(link, { force: true, recursive: true });
     fs.symlinkSync(latest, link);
