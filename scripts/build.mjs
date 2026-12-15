@@ -178,7 +178,6 @@ function main() {
     const list = refs();
     const done = [];
     for (const ref of list) {
-        if (only && ref !== only) continue;
         const dir     = extract(ref);
         const wiki    = path.join(dir, "wiki");
         const locales = fs.existsSync(wiki) ? fs.readdirSync(wiki).filter(c => fs.existsSync(path.join(wiki, c, "index.md"))) : ["en"];
@@ -186,8 +185,9 @@ function main() {
     }
     const versions = done.map(({ name, locales }) => ({ name, locales }));
     const hash     = maple();
-    for (const v of done) build(v.name, v.dir, versions, hash);
-    const latest = only ?? list.find(r => r !== "master") ?? "master";
+    for (const v of done) if (!only || v.name === only) build(v.name, v.dir, versions, hash);
+    const newest = list.find(r => r !== "master") ?? "master";
+    const latest = !only || fs.existsSync(path.join(dist, newest)) ? newest : only;
     fs.cpSync(path.join(root, "media"), path.join(dist, "media"), { recursive: true });
     fs.rmSync(path.join(dist, "fonts"), { recursive: true, force: true });
     fs.cpSync(path.join(work, "fonts", hash), path.join(dist, "fonts", hash), { recursive: true });
