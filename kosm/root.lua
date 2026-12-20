@@ -13,7 +13,7 @@ return {
         local look      = _G[params.look]
         local site      = kosm_starlight.fromLook(look.look())
         site.light      = kosm_starlight.schemeFrom(look.light_look().theme)
-        site.directory  = "."
+        site.directory  = "~~"
         site.font       = "Maple Mono"
         return { site = site }
     end),
