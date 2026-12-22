@@ -8,7 +8,9 @@ const extend = z.object({
     "tt.donations": z.string()
 }).partial();
 
+const generateId = ({ entry }) => entry.replace(/\.md$/, "").replace(/\/index$/, "");
+
 export const collections = {
-    docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+    docs: defineCollection({ loader: docsLoader({ generateId }), schema: docsSchema() }),
     i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema({ extend }) })
 };

@@ -11,8 +11,7 @@ const only  = process.argv[3];
 const forge = process.env.TT_FORGE ?? "https://github.com/nnra6864/tachytome";
 const font  = process.env.TT_FONT ?? "https://github.com/nnra6864/maple-font";
 const range = "U+0000-017F,U+0300-03FF,U+0400-045F,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2500-257F,U+2626";
-const names = { en: "English", sr: "Srpski", ru: "Русский" };
-const langs = { en: "en", sr: "sr-Latn", ru: "ru" };
+const names = { en: "English", sr: "Српски", "sr-Latn": "Srpski (latinica)", ru: "Русский" };
 
 function git(...args) {
     return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
@@ -105,7 +104,7 @@ function sidebar(wiki, locales) {
         for (const code of locales) {
             const index = path.join(wiki, code, "index.md");
             const label = code !== "en" && fs.existsSync(index) && groups(index)[i]?.label;
-            if (label) translations[langs[code]] = label;
+            if (label) translations[code] = label;
         }
         return { label: group.label, translations, items: group.items.map(slug => ({ slug })) };
     });
@@ -156,7 +155,7 @@ function build(ref, dir, all, hash) {
         tag:      ref !== "master",
         font:     `/fonts/${hash}`,
         range,
-        names:    Object.fromEntries(info.locales.map(c => [c, { label: names[c] ?? c, lang: langs[c] ?? c }])),
+        names:    Object.fromEntries(info.locales.map(c => [c, { label: names[c] ?? c, lang: c }])),
         versions: all
     };
     fs.writeFileSync(path.join(work, "build.json"), JSON.stringify(conf, null, 4));
